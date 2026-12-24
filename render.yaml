@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: alhome-memory-mcp
+    runtime: python
+    branch: alhome-readonly-mcp
+    region: oregon
+    plan: free
+    rootDir: mcp-adapter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: ALHOME_GATEWAY_KEY
+        sync: false
+      - key: MCP_ACCESS_TOKEN
+        generateValue: true
